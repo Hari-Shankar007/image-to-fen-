@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PDF Chess FEN Extractor</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Bulk chessboard extraction</p>
+            <h1>PDF to FEN</h1>
+          </div>
+          <div class="actions">
+            <button id="copyFenButton" class="icon-button" type="button" title="Copy FEN list" disabled>
+              <span aria-hidden="true">⧉</span>
+              <span>Copy</span>
+            </button>
+            <button id="downloadCsvButton" class="icon-button" type="button" title="Download CSV" disabled>
+              <span aria-hidden="true">⇩</span>
+              <span>CSV</span>
+            </button>
+            <button id="downloadJsonButton" class="icon-button" type="button" title="Download JSON" disabled>
+              <span aria-hidden="true">{}</span>
+              <span>JSON</span>
+            </button>
+          </div>
+        </header>
+
+        <section id="dropZone" class="drop-zone">
+          <input id="pdfInput" type="file" accept="application/pdf,.pdf" multiple>
+          <div class="drop-copy">
+            <strong>Drop PDFs here</strong>
+            <span>or choose files to scan chessboard diagrams and images</span>
+          </div>
+        </section>
+
+        <section class="files-panel">
+          <div class="panel-title">
+            <h2>Queue</h2>
+            <span id="fileCount">0 files</span>
+          </div>
+          <div id="fileList" class="file-list empty">No PDFs selected.</div>
+        </section>
+
+        <section class="results-panel">
+          <div class="panel-title">
+            <h2>FEN Output</h2>
+            <span id="resultCount">0 boards</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>PDF</th>
+                  <th>Page</th>
+                  <th>#</th>
+                  <th>FEN</th>
+                  <th>Confidence</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody">
+                <tr>
+                  <td colspan="6" class="muted-cell">Results will appear here.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <aside class="settings">
+        <div class="settings-card">
+          <h2>Run</h2>
+          <label>
+            <span>OpenAI API key</span>
+            <input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk-...">
+          </label>
+          <label>
+            <span>Model</span>
+            <input id="modelInput" type="text" value="gpt-5.1" spellcheck="false">
+          </label>
+          <div class="row">
+            <label>
+              <span>Unknown turn</span>
+              <select id="activeColorFallback">
+                <option value="w">White</option>
+                <option value="b">Black</option>
+              </select>
+            </label>
+            <label>
+              <span>Unknown view</span>
+              <select id="orientationFallback">
+                <option value="white-bottom">White bottom</option>
+                <option value="black-bottom">Black bottom</option>
+              </select>
+            </label>
+          </div>
+          <button id="analyzeButton" class="primary-button" type="button" disabled>
+            Analyze PDFs
+          </button>
+          <div id="status" class="status">Waiting for PDFs.</div>
+        </div>
+
+        <div class="settings-card compact">
+          <h2>Output Rules</h2>
+          <ul>
+            <li>Six-field FENs only</li>
+            <li>Reading order across each PDF</li>
+            <li>Ambiguous castling and en passant become <code>-</code></li>
+            <li>Ambiguous counters become <code>0 1</code></li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
